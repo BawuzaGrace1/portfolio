@@ -13,7 +13,7 @@ export default function Contact() {
     async function submit(e) {
     e.preventDefault(); setState({ s: 'sending', msg: '' })
     try {
-      const r = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      const r = await fetch('https://formspree.io/f/xdeebbdk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...f, _subject: f.subject }),
