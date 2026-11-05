@@ -5,19 +5,23 @@ import Reveal from '../components/Reveal'
 import SmartLink from '../components/SmartLink'
 import { site } from '../data/site'
 // Set VITE_API_URL in frontend/.env.production to your deployed Django URL (no trailing slash).
-const API = import.meta.env.VITE_API_URL || ''
+
 const empty = { name: '', email: '', subject: '', message: '' }
 export default function Contact() {
   const [f, setF] = useState(empty); const [state, setState] = useState({ s: 'idle', msg: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
-  async function submit(e) {
+    async function submit(e) {
     e.preventDefault(); setState({ s: 'sending', msg: '' })
     try {
-      const r = await fetch(`${API}/api/contact/`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) })
+      const r = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...f, _subject: f.subject }),
+      })
       const d = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(d.error || 'Something went wrong.')
+      if (!r.ok) throw new Error(d.errors?.[0]?.message || 'Something went wrong. Please email me directly.')
       setF(empty); setState({ s: 'ok', msg: 'Thank you! Your message has been sent.' })
-    } catch (err) { setState({ s: 'err', msg: err.message === 'Failed to fetch' ? 'Could not reach the server. Please try again later.' : err.message }) }
+    } catch (err) { setState({ s: 'err', msg: err.message === 'Failed to fetch' ? 'Could not send. Please email me directly.' : err.message }) }
   }
   const ph = (v, t) => v || `[${t} to be added]`
   return (
