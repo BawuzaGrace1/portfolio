@@ -5,18 +5,18 @@ import SmartLink from '../components/SmartLink'
 import { site } from '../data/site'
 export default function Home() {
   return (
-    <Page hideHeader title={`${site.name} | ${site.title}`} desc={site.headline}>
+    <Page hideHeader title={`${site.name} | ${site.title}`} desc={`${site.name}, ${site.title}. ${site.tagline}`}>
       <section className="container-xl hero">
         <div className="hero-text">
           <span className="eyebrow">Hello, I’m</span>
           <h1 className="hero-name">{site.name}</h1>
           <p className="hero-title grad-text">{site.title}</p>
-          <p className="hero-headline">{site.headline}</p>
+          <p className="hero-headline">{site.tagline}</p>
           <p className="lead-x">{site.intro}</p>
           <div className="btn-row">
             <Link to="/projects" className="btn-x btn-primary-x">Explore My Projects</Link>
             <Link to="/contact" className="btn-x btn-outline-x">Contact Me</Link>
-            <SmartLink href={site.cv} label="Download my CV" className="btn-x btn-ghost" download><FaDownload /> Download My CV</SmartLink>
+            <SmartLink href={site.cv} label="Download CV (PDF)" className="btn-x btn-ghost" download><FaDownload /> Download CV (PDF)</SmartLink>
           </div>
           <div className="socials">
             <SmartLink href={site.linkedin} label="LinkedIn" className="icon-btn"><FaLinkedin /></SmartLink>

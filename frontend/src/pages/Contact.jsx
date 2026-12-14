@@ -19,9 +19,9 @@ export default function Contact() {
         body: JSON.stringify({ ...f, _subject: f.subject }),
       })
       const d = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(d.errors?.[0]?.message || 'Something went wrong. Please email me directly.')
-      setF(empty); setState({ s: 'ok', msg: 'Thank you! Your message has been sent.' })
-    } catch (err) { setState({ s: 'err', msg: err.message === 'Failed to fetch' ? 'Could not send. Please email me directly.' : err.message }) }
+      if (!r.ok) throw new Error(d.errors?.[0]?.message || 'Sorry, your message didn’t go through. Please try again, or email me using the address on this page.')
+      setF(empty); setState({ s: 'ok', msg: 'Thank you! Your message has been sent. I’ll reply as soon as I can.' })
+    } catch (err) { setState({ s: 'err', msg: err.message === 'Failed to fetch' ? 'Sorry, your message didn’t go through. Please try again, or email me using the address on this page.' : err.message }) }
   }
   const ph = (v, t) => v || `[${t} to be added]`
   return (
@@ -30,12 +30,12 @@ export default function Contact() {
         <div className="col-lg-5"><Reveal className="h-100"><div className="card-x contact-info h-100">
           <h3>Contact details</h3>
           <p><FaEnvelope /> {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : ph('', 'Email address')}</p>
-          <p><FaPhone /> {ph(site.phone, 'Phone number')}</p>
-          <p><FaMapMarkerAlt /> {ph(site.location, 'City, Country')}</p>
           <div className="socials">
             <SmartLink href={site.linkedin} label="LinkedIn" className="icon-btn"><FaLinkedin /></SmartLink>
             <SmartLink href={site.github} label="GitHub" className="icon-btn"><FaGithub /></SmartLink>
           </div>
+          <p><FaPhone /> {ph(site.phone, 'Phone number')}</p>
+          <p><FaMapMarkerAlt /> {ph(site.location, 'City, Country')}</p>
         </div></Reveal></div>
         <div className="col-lg-7"><Reveal delay={80}>
           <form className="card-x" onSubmit={submit}>

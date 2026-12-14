@@ -130,3 +130,16 @@ input:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4
 
 /* accessibility: honour reduced motion */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* contrast fix */
+.eyebrow{color:#b3295a}
+
+/* round2 */
+.date-badge{display:inline-block;font-size:.8rem;font-weight:600;color:#0a5f80;background:#dff1f8;padding:.2rem .7rem;border-radius:999px;margin-bottom:.6rem}
+.hack-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.hack-top h3{margin:0}
+.place-badge{white-space:nowrap;font-size:.8rem;font-weight:700;padding:.25rem .75rem;border-radius:999px;background:#0f1317;color:#fff}
+.quote-card{background:#0f1317;border:0;color:#e8edf1}
+.quote-card blockquote{font-family:var(--font-head);font-size:clamp(1.15rem,2.5vw,1.5rem);margin:.6rem 0 1rem;line-height:1.4;color:#fff}
+.quote-card cite{font-style:normal;color:#9fd3e6;font-size:.95rem}
+.quote-card svg{color:#5fb8d6;font-size:1.6rem}

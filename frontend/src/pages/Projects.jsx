@@ -16,7 +16,7 @@ export default function Projects() {
   const [open, setOpen] = useState(null)
   useEffect(() => { const k = (e) => e.key === 'Escape' && setOpen(null); window.addEventListener('keydown', k); document.body.style.overflow = open ? 'hidden' : ''; return () => { window.removeEventListener('keydown', k); document.body.style.overflow = '' } }, [open])
   return (
-    <Page title={`Projects | ${site.name}`} desc="Software projects featuring backend development and API integration." eyebrow="Projects" heading="Five projects built around backend & APIs">
+    <Page title={`Projects | ${site.name}`} desc="Software projects featuring backend development and API integration." eyebrow="Projects" heading="Featured projects">
       <section className="container-xl"><div className="row g-4">
         {projects.map((p, i) => (
           <div className="col-md-6 col-xl-4" key={p.id}><Reveal delay={i * 70} className="h-100">
